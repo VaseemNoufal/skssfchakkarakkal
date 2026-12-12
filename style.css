@@ -1,0 +1,514 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: tahoma;
+}
+
+:root {
+  --primary-color: #276b93;
+}
+
+body {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background: #f9f9f9;
+}
+
+ul, li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+h1.main {
+  color: #333;
+  font-weight: bold;
+  font-size: 40px;
+  margin: 0 auto;
+  max-width: 800px;
+  margin-bottom: 20px;
+}
+
+input {
+  font-size: 16px;
+}
+
+canvas {
+  margin-top: 20px;
+  border: 2px solid #ddd;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  margin: 20px auto;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-top: 80px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #2e86de;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 30px;
+}
+
+button:hover {
+  background-color: #1e6fbe;
+}
+
+.custom-upload {
+  background-color: #2e86de;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.custom-upload:hover {
+  background-color: #1e6fbe;
+}
+
+#fileName {
+  font-size: 14px;
+  color: #666;
+  margin-top: 5px;
+}
+
+.vaseemname {
+  color: #2480dc !important;
+  font-weight: 600;
+}
+
+header {
+  height: 100px;
+  padding: 10px 0;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+header .wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 90%;
+  margin: 0 auto;
+}
+
+header .wrapper div.left h1 {
+  width: 200px;
+  margin-top: 10px;
+}
+
+header .wrapper div.left h1 a {
+  display: block;
+  width: 100%;
+}
+
+header .wrapper div.left h1 a img {
+  display: block;
+  width: 100%;
+}
+
+header .wrapper div.middle {
+  padding-top: 15px;
+}
+
+header .wrapper div.middle nav ul {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+header .wrapper div.middle nav ul li a {
+  color: #276b93;
+}
+
+header .wrapper div.right {
+  display: none;
+}
+
+.css-hamburger {
+  width: 30px;
+  height: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.css-hamburger span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: var(--primary-color, #276b93);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+header .overlay {
+  position: fixed;
+  right: -100%;
+  top: 0;
+  background: var(--primary-color);
+  height: 100vh;
+  z-index: 1000;
+  width: 50vw;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 40px;
+  transition: all .5s ease;
+}
+
+header .overlay.active {
+  right: 0;
+}
+
+header .overlay .xmark {
+  width: 30px;
+  cursor: pointer;
+}
+
+header .overlay .xmark img {
+  display: block;
+  width: 100% !important;
+  max-width: 30px !important;
+  height: auto !important;
+  filter: invert(1);
+}
+
+header .overlay nav ul {
+  text-align: left;
+}
+
+header .overlay nav ul li {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+header .overlay nav ul li a {
+  color: #fff;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.crop-modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  align-items: center;
+  justify-content: center;
+}
+
+.crop-modal.active {
+  display: flex;
+}
+
+.crop-modal-content {
+  background-color: #fff;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.crop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid #ddd;
+  background: #f9f9f9;
+}
+
+.crop-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #333;
+}
+
+#closeCropModal {
+  font-size: 28px;
+  line-height: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #888;
+}
+
+#closeCropModal:hover {
+  color: #333;
+}
+
+.crop-body {
+  padding: 10px;
+  background: #222;
+}
+
+.img-container {
+  max-height: 50vh;
+  width: 100%;
+}
+
+.img-container img {
+  max-width: 100%;
+  display: block;
+}
+
+.crop-footer {
+  padding: 15px;
+  text-align: center;
+  background: #f9f9f9;
+  border-top: 1px solid #ddd;
+}
+
+#cropBtn {
+  margin: 0;
+  width: 150px;
+}
+
+#reCropBtn {
+  background-color: #6c757d; 
+  margin-right: 10px;
+}
+
+#reCropBtn:hover {
+  background-color: #5a6268;
+}
+
+#shareWhatsAppBtn {
+  background-color: #25D366;
+  color: white;
+  margin-left: 10px;
+}
+
+#shareWhatsAppBtn:hover {
+  background-color: #128C7E;
+}
+
+.cropper-point {
+  width: 15px !important; 
+  height: 15px !important;
+  background-color: #2e86de !important;
+  border-radius: 50% !important;
+  opacity: 0.9 !important;
+}
+
+.cropper-point.point-nw { margin-top: -6px !important; margin-left: -6px !important; }
+.cropper-point.point-ne { margin-top: -6px !important; margin-right: -6px !important; }
+.cropper-point.point-sw { margin-bottom: -6px !important; margin-left: -6px !important; }
+.cropper-point.point-se { margin-bottom: -6px !important; margin-right: -6px !important; }
+.cropper-point.point-n { margin-top: -6px !important; }
+.cropper-point.point-s { margin-bottom: -6px !important; }
+.cropper-point.point-e { margin-right: -6px !important; }
+.cropper-point.point-w { margin-left: -6px !important; }
+
+.cropper-view-box {
+  outline: 3px solid #2e86de !important;
+  outline-color: rgba(46, 134, 222, 0.8) !important;
+}
+
+button, 
+.custom-upload, 
+.css-hamburger, 
+#closeCropModal, 
+.xmark,
+canvas,
+.canvas-container,
+.crop-header h3 {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================
+   ULTIMATE RESPONSIVE CANVAS FIX
+   ========================================= */
+.canvas-container {
+  width: 95% !important; 
+  max-width: 600px !important; 
+  height: auto !important; 
+  margin: 20px auto !important;
+}
+
+.canvas-container canvas, 
+.upper-canvas, 
+.lower-canvas {
+  width: 100% !important;
+  height: auto !important; 
+}
+
+
+/* =========================================
+   MEDIA QUERIES (Layout only)
+   ========================================= */
+@media all and (max-width: 980px) {
+  header .wrapper div.middle {
+    display: none;
+  }
+  header .wrapper div.right {
+    display: block;
+    width: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 10px;
+    cursor: pointer;
+  }
+  
+}
+
+@media all and (max-width: 850px) {
+  h1.main {
+    font-size: 30px;
+  }
+}
+
+@media all and (max-width: 800px) {
+  h1.main {
+    width: 600px;
+  }
+  header .wrapper div.left h1 {
+  width: 150px;
+  margin-top: 20px;
+}
+}
+
+@media all and (max-width: 690px) {
+  header .overlay {
+    width: 70vw;
+  }
+}
+
+@media all and (max-width: 612px) {
+  h1.main {
+    font-size: 27px;
+    max-width: 500px;
+  }
+}
+
+@media all and (max-width: 526px) {
+  h1.main {
+    font-size: 27px;
+    max-width: 440px;
+  }
+  header .overlay {
+    width: 90vw;
+  }
+}
+
+@media all and (max-width: 458px) {
+  h1.main {
+    font-size: 31px;
+    max-width: 410px;
+  }
+}
+
+@media all and (max-width: 435px) {
+  h1.main {
+    max-width: 380px;
+  }
+}
+
+@media all and (max-width: 374px) {
+  h1.main {
+    font-size: 27px;
+    max-width: 350px;
+  }
+}
+
+@media all and (max-width: 500px) {
+  #downloadBtn, #shareWhatsAppBtn {
+    display: block;
+    width: 80%;
+    margin: 10px auto;
+  }
+}
+/* =========================================
+   THE FLAWLESS RESPONSIVE CANVAS FIX
+   ========================================= */
+.canvas-container {
+  margin: 20px auto !important;
+  width: 95% !important;
+  max-width: 600px !important;
+  height: auto !important; /* Lets the container breathe */
+  position: relative !important;
+  pointer-events: none !important; 
+  touch-action: auto !important;
+}
+
+.lower-canvas {
+  width: 100% !important;
+  height: auto !important;
+  position: relative !important; /* THIS is the magic! It pushes the container open to the exact height of your poster, keeping the footer down! */
+  pointer-events: none !important;
+}
+
+.upper-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Name field added below the photo upload section */
+.name-input-group {
+  width: 90%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.name-input-group label {
+  color: #333;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+}
+
+#participantName {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: #fff;
+  color: #333;
+  font-size: 16px;
+  outline: none;
+}
+
+#participantName:focus {
+  border-color: #276b93;
+  box-shadow: 0 0 0 2px rgba(39, 107, 147, 0.12);
+}

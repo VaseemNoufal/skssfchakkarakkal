@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Poster Generator</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.2.4/fabric.min.js"></script>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <header>
+    <div class="wrapper">
+      <div class="left">
+        <h1>
+          <a href="#">
+            <img src="images/skssflogo.png" alt="Logo Of SKSSF Chakkarakkal">
+          </a>
+        </h1>
+      </div>
+      <div class="middle">
+        <nav>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="create.html">Create Something like this?</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="right">
+        <div class="css-hamburger" id="hambur">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+      <div class="overlay" id="overlay">
+        <nav>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="create.html">Create Something like this?</a></li>
+          </ul>
+        </nav>
+        <div class="xmark">
+          <img src="images/xmark-solid.svg" alt="" id="xmarkk">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="top">
+    <h1 class="main">നിങ്ങളുടെ ഫോട്ടോ അപ്‌ലോഡ് ചെയ്ത് തണലോരത്തിന്റെ ഭാഗമാകൂ!</h1>
+    <label for="upload" class="custom-upload">Choose File</label>
+    <input type="file" id="upload" accept="image/*" style="display:none">
+    <div id="fileName">No file chosen</div>
+
+    <div class="name-input-group">
+      <label for="participantName">Enter Your Name</label>
+      <input type="text" id="participantName" placeholder="Type your name here" maxlength="50" autocomplete="name">
+    </div>
+  </div>
+  
+  <br><br>
+
+  <div id="cropModal" class="crop-modal">
+    <div class="crop-modal-content">
+      <div class="crop-header">
+        <h3>Select and Crop the image</h3>
+        <span id="closeCropModal">&times;</span>
+      </div>
+      <div class="crop-body">
+        <div class="img-container">
+          <img id="cropImage" src="" alt="Picture">
+        </div>
+      </div>
+      <div class="crop-footer">
+        <button id="cropBtn">Crop & Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="posterCanvas" width="800" height="1000"></canvas>
+  <br><br>
+  <button id="reCropBtn" style="display: none;">Edit Crop</button>
+  <button id="shareWhatsAppBtn" style="display: none;">Share to WhatsApp</button>
+  
+  <button id="downloadBtn">Download Poster</button>
+  <footer>
+    <p>Designed and Developed By <a href="https://vaseemnoufal.vercel.app" class="vaseemname">Vaseem Noufal</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    let hamburger = document.getElementById("hambur");
+    let overlay = document.getElementById("overlay")
+    let xmark = document.getElementById("xmarkk")
+    hamburger.addEventListener("click", () =>{
+      overlay.classList.toggle("active")
+    })
+    xmark.addEventListener("click", () =>{
+      overlay.classList.toggle("active")
+    })
+  </script>
+</body>
+</html>
