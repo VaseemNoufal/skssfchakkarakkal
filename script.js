@@ -1,3 +1,55 @@
+
+// =====================================
+// SUPABASE CONFIGURATION
+// =====================================
+
+const SUPABASE_URL = "https://jbtxrigxhaappjrismbn.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable__TLDrPPl382VCYijqLy7DQ_Zvi_4yAd";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+
+// =====================================
+// SAVE NAME TO SUPABASE
+// =====================================
+
+async function saveCampaignName() {
+
+    const nameInput = document.getElementById("participantName");
+
+    const participantName = nameInput.value.trim();
+
+    if (!participantName) {
+        alert("Please enter your name first!");
+        return false;
+    }
+
+    const { error } = await supabaseClient
+        .from("campaign_name_submissions")
+        .insert([
+            {
+                name: participantName
+            }
+        ]);
+
+    if (error) {
+        console.error("Supabase Error:", error);
+
+        alert("Could not save your name. Please try again.");
+
+        return false;
+    }
+
+    console.log("Name successfully saved!");
+
+    return true;
+}
+
+
 const canvasEl = document.getElementById("posterCanvas");
 const fabricCanvas = new fabric.Canvas("posterCanvas", {
   preserveObjectStacking: true,
@@ -199,12 +251,27 @@ template.onload = () => {
 };
 
 // 6. Download button
-document.getElementById("downloadBtn").addEventListener("click", () => {
-  const link = document.createElement("a");
-  link.download = "poster.png";
-  link.href = fabricCanvas.toDataURL({ format: "png" });
-  link.click();
+
+document.getElementById("downloadBtn").addEventListener("click", async () => {
+
+    // Save participant name first
+    const saved = await saveCampaignName();
+
+    if (!saved) return;
+
+    // EXISTING DOWNLOAD LOGIC
+    const link = document.createElement("a");
+
+    link.download = "poster.png";
+
+    link.href = fabricCanvas.toDataURL({
+        format: "png"
+    });
+
+    link.click();
+
 });
+
 
 // 7. WhatsApp Share Feature
 shareWhatsAppBtn.addEventListener("click", async () => {
