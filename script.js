@@ -274,7 +274,51 @@ document.getElementById("downloadBtn").addEventListener("click", async () => {
 
 
 // 7. WhatsApp Share Feature
+// shareWhatsAppBtn.addEventListener("click", async () => {
+//   fabricCanvas.discardActiveObject();
+//   fabricCanvas.renderAll();
+
+//   const shareText = "ഞാനും പങ്കാളിയാവും!!";
+
+//   if (navigator.share) {
+//     try {
+//       const dataUrl = fabricCanvas.toDataURL({ format: "png" });
+//       const blob = await (await fetch(dataUrl)).blob();
+//       const file = new File([blob], "my-poster.png", { type: "image/png" });
+
+//       if (navigator.canShare && navigator.canShare({ files: [file] })) {
+//         await navigator.share({
+//           title: "My Poster",
+//           text: shareText,
+//           files: [file],
+//         });
+//       } else {
+//         window.open(
+//           `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`,
+//           "_blank",
+//         );
+//       }
+//     } catch (error) {
+//       console.log("Share canceled or failed:", error);
+//     }
+//   } else {
+//     alert(
+//       "Direct image sharing isn't supported on this browser. You can download the poster and send it manually!",
+//     );
+//     window.open(
+//       `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`,
+//       "_blank",
+//     );
+//   }
+// });
+
+// 7. WhatsApp Share Feature
 shareWhatsAppBtn.addEventListener("click", async () => {
+
+  // Save participant name to Supabase
+  // Start saving immediately without delaying the native share action
+  const savePromise = saveCampaignName();
+
   fabricCanvas.discardActiveObject();
   fabricCanvas.renderAll();
 
@@ -284,7 +328,9 @@ shareWhatsAppBtn.addEventListener("click", async () => {
     try {
       const dataUrl = fabricCanvas.toDataURL({ format: "png" });
       const blob = await (await fetch(dataUrl)).blob();
-      const file = new File([blob], "my-poster.png", { type: "image/png" });
+      const file = new File([blob], "my-poster.png", {
+        type: "image/png"
+      });
 
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
@@ -298,16 +344,28 @@ shareWhatsAppBtn.addEventListener("click", async () => {
           "_blank",
         );
       }
+
     } catch (error) {
       console.log("Share canceled or failed:", error);
     }
+
   } else {
     alert(
       "Direct image sharing isn't supported on this browser. You can download the poster and send it manually!",
     );
+
     window.open(
       `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`,
       "_blank",
     );
   }
+
+  // Wait for Supabase submission to finish
+  const saved = await savePromise;
+
+  if (saved) {
+    console.log("Participant name saved to Supabase!");
+  }
+
 });
+
